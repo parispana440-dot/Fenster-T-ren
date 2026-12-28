@@ -1264,6 +1264,19 @@ section { padding: 88px 0; }
   pointer-events: none;
 }
 .galerie-marke svg { width: 13px; height: 13px; }
+/* Kennzeichnung laufender Bauvorhaben, links oben auf dem Deckbild */
+.galerie-status {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--color-accent-dark);
+  color: var(--color-white);
+  font-size: 0.82rem;
+  font-weight: 600;
+  pointer-events: none;
+}
 
 .galerie-liste {
   margin: 12px 0 0;
@@ -3071,7 +3084,8 @@ main > section:not([class]) + section:not([class]) { padding-top: 0; }
 .contact-quick-item { border-radius: var(--radius); }
 .contact-quick-item small { font-size: 0.84rem; }
 
-/* Referenzseite: zwei große, danach je drei kleinere Projekte */
+/* Referenzseite: zwei Projekte je Reihe. Bei ungerader Anzahl stehen die
+   letzten drei nebeneinander, so bleibt nie eine Lücke. */
 .gallery-item { border: 0; background: var(--color-bg); border-radius: var(--radius); }
 .gallery-item .gallery-body { padding: 20px 22px 24px; }
 .gallery-item h3 { font-size: 1.2rem; }
@@ -3080,8 +3094,9 @@ main > section:not([class]) + section:not([class]) { padding-top: 0; }
 .galerie-liste { font-size: 0.92rem; }
 @media (min-width: 901px) {
   .projekt-raster { grid-template-columns: repeat(6, 1fr); }
-  .projekt-raster > * { grid-column: span 2; }
-  .projekt-raster > :nth-child(5n+1), .projekt-raster > :nth-child(5n+2) { grid-column: span 3; }
+  .projekt-raster > * { grid-column: span 3; }
+  .projekt-raster > :nth-child(odd):nth-last-child(3),
+  .projekt-raster > :nth-child(odd):nth-last-child(3) ~ * { grid-column: span 2; }
 }
 
 /* Foto auf der linken Seite: derselbe Bogen, um 180 Grad gedreht */

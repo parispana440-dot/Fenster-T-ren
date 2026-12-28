@@ -699,4 +699,57 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
+
+  // ------------------------------------------------ Bewegung beim Scrollen
+  // 1. Abläufe: Die Linie füllt sich, je weiter man liest.
+  // 2. Inhalte blenden einmal sanft ein.
+  // Ohne Skript, ohne IntersectionObserver und bei "Bewegung reduzieren" ist
+  // alles sofort vollständig zu sehen.
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (ruhig || !('IntersectionObserver' in window)) { return; }
+
+  var verlaeufe = Array.prototype.map.call(document.querySelectorAll('.ablauf, .steps'), function (liste) {
+    return Array.prototype.slice.call(liste.children);
+  });
+  var geplant = false;
+  function verlaufSetzen() {
+    geplant = false;
+    var lesehoehe = window.innerHeight * 0.68;
+    verlaeufe.forEach(function (schritte) {
+      schritte.forEach(function (schritt) {
+        var r = schritt.getBoundingClientRect();
+        var teil = Math.max(0, Math.min(1, (lesehoehe - r.top) / (r.height || 1)));
+        schritt.style.setProperty('--teil', teil.toFixed(3));
+        schritt.classList.toggle('offen', lesehoehe < r.top);
+      });
+    });
+  }
+  function verlaufPlanen() {
+    if (!geplant) { geplant = true; window.requestAnimationFrame(verlaufSetzen); }
+  }
+  if (verlaeufe.length) {
+    verlaufSetzen();
+    window.addEventListener('scroll', verlaufPlanen, { passive: true });
+    window.addEventListener('resize', verlaufPlanen);
+  }
+
+  var beobachter = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('ist-da');
+        beobachter.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll(
+    'main .section-head, .sortiment-kachel, .foerder-tafel, .foerder-balken, .card, .usecase-card, ' +
+    '.projekt, .projekt-gross, .feature-row > *, .zusagen > li, .gallery-item, .highlight-item, .herkunft-text'
+  ).forEach(function (el) {
+    // Was beim Öffnen schon zu sehen ist, bleibt unverändert stehen.
+    if (el.getBoundingClientRect().top < window.innerHeight) { return; }
+    var stelle = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.setProperty('--warten', (stelle % 4) * 70 + 'ms');
+    el.classList.add('kommt');
+    beobachter.observe(el);
+  });
 });

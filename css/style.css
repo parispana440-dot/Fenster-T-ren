@@ -92,28 +92,6 @@ section { padding: 88px 0; }
   line-height: 1.7;
 }
 /* Seitenkopf "Über uns": Text links, Wortmarke rechts */
-.about-hero-inner {
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 56px;
-  align-items: center;
-}
-.about-hero-logo {
-  display: flex;
-  justify-content: center;
-  padding: 8px 0;
-}
-.about-hero-logo img {
-  width: 100%;
-  max-width: 290px;
-  height: auto;
-}
-@media (max-width: 860px) {
-  .about-hero-inner { grid-template-columns: 1fr; gap: 34px; }
-  .about-hero-logo { order: -1; justify-content: flex-start; }
-  .about-hero-logo img { max-width: 190px; }
-}
-
 /* Uw-Vergleich: Balkenlänge = Wärmeverlust, kurz ist gut.
    Kontextwerte bleiben grau, die eigenen Werte tragen als Einzige Farbe. */
 .uw-chart { max-width: 760px; margin: 0 auto; }
@@ -2888,3 +2866,46 @@ h3 { font-size: 1.28rem; line-height: 1.3; }
 .form-datenschutz { font-size: 0.86rem; color: var(--color-text-muted); margin: 6px 0 14px; }
 /* Zusage zur Reaktionszeit direkt vor den Knöpfen (Briefing 7.2) */
 .einstieg-zusage { font-size: 0.95rem; font-weight: 600; color: var(--color-ink); margin: -12px 0 18px; }
+
+/* ---------------------------------------------------------------------
+   Kopfbereich der Unterseiten: rechts ein Foto oder das Logo-Zeichen.
+   Die linke Kante folgt dem Bogen aus dem Assos-Logo (img/kopf-bogen.svg).
+   Die Füllfarbe in der SVG entspricht --color-bg; bei einer neuen
+   Hintergrundfarbe beide Stellen anpassen.
+   --------------------------------------------------------------------- */
+.mit-kopfbild { position: relative; overflow: hidden; }
+.mit-kopfbild > .container { position: relative; z-index: 1; }
+.kopfbild { position: relative; z-index: 0; overflow: hidden; background: var(--color-bg-alt); }
+.kopfbild img { width: 100%; height: 100%; object-fit: cover; }
+.kopfbild::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 220px;
+  background: url("../img/kopf-bogen.svg") 0 0 / 100% 100% no-repeat;
+  z-index: 1;
+}
+.kopfbild-logo { background: var(--color-white); }
+.kopfbild-logo img { object-fit: contain; }
+
+@media (min-width: 901px) {
+  .mit-kopfbild { display: flex; align-items: center; min-height: 400px; }
+  .mit-kopfbild > .container { width: 100%; }
+  .mit-kopfbild > .container > :not(.contact-quick) { max-width: min(560px, 50%) !important; }
+  .mit-kopfbild h1 { font-size: clamp(1.9rem, 3.1vw, 2.8rem); hyphens: auto; -webkit-hyphens: auto; }
+  .kopfbild { position: absolute; inset: 0 0 0 calc(50% + 10px); }
+  .kopfbild-logo img { position: absolute; left: 56%; top: 50%; width: auto; height: 62%; max-height: 270px; transform: translate(-50%, -50%); }
+  .kopfbild-logo-voll img { height: 74%; max-height: 300px; }
+  /* Kontakt: Die Kacheln laufen über die volle Breite, das Zeichen sitzt darüber */
+  .mit-kopfbild:has(.contact-quick) .kopfbild-logo img { top: 32%; height: 44%; }
+}
+@media (max-width: 900px) {
+  .mit-kopfbild { padding: 44px 0 0; }
+  .mit-kopfbild > .container { padding-bottom: 32px; }
+  .kopfbild { height: clamp(190px, 42vw, 320px); }
+  .kopfbild::before { width: 110px; }
+  .kopfbild-logo { height: 116px; }
+  .kopfbild-logo img { height: 84px; margin: 16px 0; }
+  .kopfbild-logo-voll { height: 200px; }
+  .kopfbild-logo-voll img { height: 160px; }
+}

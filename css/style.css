@@ -91,7 +91,6 @@ section { padding: 88px 0; }
   font-size: 1.04rem;
   line-height: 1.7;
 }
-/* Seitenkopf "Über uns": Text links, Wortmarke rechts */
 /* Uw-Vergleich: Balkenlänge = Wärmeverlust, kurz ist gut.
    Kontextwerte bleiben grau, die eigenen Werte tragen als Einzige Farbe. */
 .uw-chart { max-width: 760px; margin: 0 auto; }

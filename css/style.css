@@ -3060,6 +3060,8 @@ main > section:not([class]) + section:not([class]) { padding-top: 0; }
 .section-alt .step.offen .step-num { background: var(--color-bg); }
 .step > div:last-child { padding-top: 9px; }
 .step strong { font-size: 1.08rem; }
+.step-ergebnis { margin: 12px 0 0; padding-left: 16px; border-left: 2px solid var(--color-accent); font-size: 0.96rem; line-height: 1.55; color: var(--color-text); }
+.step-ergebnis span { display: block; font-size: 0.86rem; color: var(--color-text-muted); }
 
 /* Materialcheck und Kontaktseite: gleiche ruhige Flächen */
 .materialcheck-ja, .materialcheck-karte, .contact-panel { border: 0; border-radius: var(--radius); }
